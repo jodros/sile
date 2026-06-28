@@ -1,0 +1,20 @@
+\document{
+
+% Issue 2371
+% \neverindent[temporary=true] must disable indentation only for the content within its brackets
+
+\use[module=packages.lorem]
+
+\neverindent[temporary=true]{
+\lorem[words=30]\par
+\lorem[words=30]\par
+}
+
+\lorem[words=30]\par % indented
+
+\neverindent % it still behaves as in the original implementation, so calling \indent after it wouldn't make any difference
+
+\lorem[words=30]\par
+\lorem[words=30]\par
+}
+

@@ -134,7 +134,7 @@ To turn this off, you can use the \autodoc:command{\noindent} command at the sta
 (This current paragraph doesn’t need to call \autodoc:command{\noindent} because \autodoc:command{\section} and \autodoc:command{\chapter} automatically call it for the text following the heading.)
 A \autodoc:command{\noindent} can be cancelled by following it with an \autodoc:command{\indent}.
 You can completely turn off indentation for the whole of the document by changing its size to zero.
-We’ll see how to change the size of the indentation in the settings chapter, but the easiest way to set it to zero for the whole of the document (rather than for just one paragraph) is to issue the command \autodoc:command{\neverindent}.
+We’ll see how to change the size of the indentation in the settings chapter, but the easiest way to set it to zero for the whole of the document (rather than for just one paragraph) is to issue the command \autodoc:command{\neverindent}, it can't be cancelled by an \autodoc:command{\indent}, if you don't want to disable indentation to the whole document, you can set the option \autodoc:parameter{temporary=true}, so any text after its closing bracket will be indented again.
 
 \section{Horizontal spacing}
 

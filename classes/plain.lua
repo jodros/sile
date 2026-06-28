@@ -90,10 +90,16 @@ function class:registerCommands ()
       SILE.process(content)
    end, "Do not add an indent to the start of this paragraph")
 
-   self:registerCommand("neverindent", function (_, content)
-      SILE.settings:set("current.parindent", SILE.types.node.glue())
-      SILE.settings:set("document.parindent", SILE.types.node.glue())
-      SILE.process(content)
+   self:registerCommand("neverindent", function (options, content)
+      local temporary = SU.boolean(options.temporary, false)
+
+      local noIndentation = function()
+         SILE.settings:set("current.parindent", SILE.types.node.glue())
+         SILE.settings:set("document.parindent", SILE.types.node.glue())
+         SILE.process(content)
+      end
+
+      if temporary then SILE.settings:temporarily(noIndentation) else noIndentation() end
    end, "Turn off all indentation")
 
    self:registerCommand("indent", function (_, content)
