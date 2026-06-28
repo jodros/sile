@@ -2,7 +2,7 @@ Set paper size 	297.6377985	419.5275636
 Begin page
 Mx 	44.7039
 My 	56.2336
-Set font 	Gentium Plus;10;400;;normal;;;LTR
+Set font 	Gentium Plus;10;400;;normal;;;LTR;
 T	47 82 85 72 80 w=26.4014	(Lorem)
 Mx 	74.6714
 T	76 83 86 88 80 w=25.2002	(ipsum)
@@ -92,11 +92,11 @@ My 	108.2336
 T	70 82 80 80 82 71 82 w=40.7227	(commodo)
 Mx 	65.4266
 My 	105.0548
-Set font 	Gentium Plus;6.81152;400;;normal;;;LTR
+Set font 	Gentium Plus;6.81152;400;;normal;;;LTR;
 T	20 w=3.1962	(1)
 Mx 	68.6228
 My 	108.2336
-Set font 	Gentium Plus;10;400;;normal;;;LTR
+Set font 	Gentium Plus;10;400;;normal;;;LTR;
 T	79 82 85 72 80 w=24.3506	(lorem)
 Mx 	95.6365
 T	76 83 86 88 80 w=25.2002	(ipsum)
@@ -116,7 +116,7 @@ Mx 	252.5994
 T	16 w=3.3691	(-)
 Mx 	24.7039
 My 	142.0692
-Set font 	Gentium Plus;9;400;;normal;;;LTR
+Set font 	Gentium Plus;9;400;;normal;;;LTR;
 T	20 w=4.2231	(1)
 Mx 	28.9271
 T	17 w=2.0610	(.)
@@ -257,7 +257,9 @@ Mx 	252.9363
 T	16 w=3.0322	(-)
 Mx 	24.7039
 My 	206.8692
-T	81 88 80 92 w=21.4014	(numy)
+T	81 88 w=9.7339	(nu)
+Mx 	34.4378
+T	80 92 w=11.6675	(my)
 Mx 	48.8653
 T	72 76 85 80 82 71 w=26.5957	(eirmod)
 Mx 	78.2211
@@ -334,7 +336,9 @@ Mx 	252.9363
 T	16 w=3.0322	(-)
 Mx 	24.7039
 My 	239.2692
-T	80 68 87 68 w=18.5889	(mata)
+T	80 68 w=11.3599	(ma)
+Mx 	36.0638
+T	87 68 w=7.2290	(ta)
 Mx 	45.0733
 T	86 68 81 70 87 88 86 w=27.8481	(sanctus)
 Mx 	74.7019
@@ -560,7 +564,7 @@ T	70 82 81 86 72 70 87 72 87 88 72 85 w=47.8345	(consectetuer)
 New page
 Mx 	41.6693
 My 	56.2336
-Set font 	Gentium Plus;10;400;;normal;;;LTR
+Set font 	Gentium Plus;10;400;;normal;;;LTR;
 T	86 70 76 81 74 w=21.3379	(scing)
 Mx 	65.5005
 T	72 79 76 87 85 w=17.4414	(elitr)
@@ -591,7 +595,7 @@ Mx 	140.4843
 T	68 79 76 84 88 92 68 80 w=38.0127	(aliquyam)
 Mx 	41.6693
 My 	293.3571
-Set font 	Gentium Plus;9;400;;normal;;;LTR
+Set font 	Gentium Plus;9;400;;normal;;;LTR;
 T	68 71 76 83 76 86 70 76 81 74 w=37.6611	(adipiscing)
 Mx 	82.0910
 T	72 79 76 87 w=12.1333	(elit)
@@ -691,7 +695,9 @@ Mx 	41.6693
 My 	347.3571
 T	83 88 w=9.5361	(pu)
 Mx 	51.2054
-T	87 68 87 72 w=14.4844	(tate)
+T	87 68 w=7.2290	(ta)
+Mx 	58.4344
+T	87 72 w=7.2554	(te)
 Mx 	68.0742
 T	89 72 79 76 87 w=16.5718	(velit)
 Mx 	87.0304

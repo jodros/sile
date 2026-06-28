@@ -1,59 +1,53 @@
 SILE = require("core.sile")
 
 describe("Language module", function ()
+   it("should set env locale", function ()
+      SILE.call("language", { main = "tr" })
+      local syslang = os.getenv("LANG")
+      assert.is.equal("tr", syslang)
+   end)
 
-  describe("Norwegian", function ()
+   describe("Norwegian", function ()
+      local hyphenate = SILE.showHyphenationPoints
 
-    local hyphenate = SILE.showHyphenationPoints
-
-    SILE.languageSupport.loadLanguage("no")
-    fluent:set_locale("no")
-
-    it("should hyphenate", function ()
-      assert.is.equal("Nor-we-gian", hyphenate("Norwegian", "no"))
-      assert.is.equal("atten-de", hyphenate("attende", "no"))
-    end)
-
-    it("should have localizations", function ()
-      fluent:set_locale("no")
-      local hello = fluent:get_message("hello")({ name = "Busted" })
-      assert.is.equal("Hei <em>Busted</em>!", hello)
-    end)
-
-    describe("Norwegian Bokmål", function ()
-
-      SILE.languageSupport.loadLanguage("nb")
-      fluent:set_locale("nb")
+      SILE.call("language", { main = "no" })
 
       it("should hyphenate", function ()
-        assert.is.equal("Nor-we-gian", hyphenate("Norwegian", "nb"))
-        assert.is.equal("atten-de", hyphenate("attende", "nb"))
+         assert.is.equal("Nor-we-gi-an", hyphenate("Norwegian", "no"))
+         assert.is.equal("atten-de", hyphenate("attende", "no"))
       end)
 
       it("should have localizations", function ()
-        local hello = fluent:get_message("hello")({ name = "Busted" })
-        assert.is.equal("Hei <em>Busted</em>!", hello)
+         local hello = fluent:get_message("hello")({ name = "Busted" })
+         assert.is.equal("Hei <em>Busted</em>!", hello)
       end)
 
-    end)
+      describe("Norwegian Bokmål", function ()
+         SILE.call("language", { main = "nb" })
 
-    describe("Norwegian Nynorsk", function ()
+         it("should hyphenate", function ()
+            assert.is.equal("Nor-we-gi-an", hyphenate("Norwegian", "nb"))
+            assert.is.equal("atten-de", hyphenate("attende", "nb"))
+         end)
 
-      SILE.languageSupport.loadLanguage("nn")
-      fluent:set_locale("nn")
-
-      it("should hyphenate", function ()
-        assert.is.equal("Nor-we-gian", hyphenate("Norwegian", "nn"))
-        assert.is.equal("att-en-de", hyphenate("attende", "nn"))
+         it("should have localizations", function ()
+            local hello = fluent:get_message("hello")({ name = "Busted" })
+            assert.is.equal("Hei <em>Busted</em>!", hello)
+         end)
       end)
 
-      it("should have localizations", function ()
-        local hello = fluent:get_message("hello")({ name = "Busted" })
-        assert.is.equal("Hei <em>Busted</em>!", hello)
+      describe("Norwegian Nynorsk", function ()
+         SILE.call("language", { main = "nn" })
+
+         it("should hyphenate", function ()
+            assert.is.equal("Nor-we-gi-an", hyphenate("Norwegian", "nn"))
+            assert.is.equal("att-en-de", hyphenate("attende", "nn"))
+         end)
+
+         it("should have localizations", function ()
+            local hello = fluent:get_message("hello")({ name = "Busted" })
+            assert.is.equal("Hei <em>Busted</em>!", hello)
+         end)
       end)
-
-    end)
-
-  end)
-
+   end)
 end)

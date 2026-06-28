@@ -1,0 +1,1 @@
+../nb/messages.ftl

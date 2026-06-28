@@ -2,7 +2,7 @@ Set paper size 	297.6377985	419.5275636
 Begin page
 Mx 	30.4489
 My 	55.6452
-Set font 	Libertinus Serif;10;400;;normal;;;LTR
+Set font 	Libertinus Serif;10;400;;normal;;;LTR;
 T	1768 w=3.5100	(•)
 Mx 	39.7039
 Mx 	5.2800
@@ -15,7 +15,7 @@ Mx 	64.4073
 T	18 w=4.6500	(1)
 Mx 	45.4489
 My 	67.6452
-T	2222 w=3.5100	(◦)
+T	2223 w=3.5100	(◦)
 Mx 	54.7039
 Mx 	5.2800
 Mx 	4.4000
@@ -27,11 +27,11 @@ Mx 	79.4051
 T	19 w=4.6500	(2)
 Mx 	84.0551
 My 	64.6282
-Set font 	Libertinus Serif;6.465;400;;normal;;;LTR
+Set font 	Libertinus Serif;6.465;400;;normal;;;LTR;
 T	18 w=3.0062	(1)
 Mx 	59.4639
 My 	79.6452
-Set font 	Libertinus Serif;10;400;;normal;;;LTR
+Set font 	Libertinus Serif;10;400;;normal;;;LTR;
 T	1753 w=5.4800	(–)
 Mx 	69.7039
 Mx 	5.2800
@@ -44,7 +44,7 @@ Mx 	94.4036
 T	20 w=4.6500	(3)
 Mx 	45.4489
 My 	91.6452
-T	2222 w=3.5100	(◦)
+T	2223 w=3.5100	(◦)
 Mx 	54.7039
 Mx 	5.2800
 Mx 	4.4000
@@ -68,7 +68,7 @@ Mx 	64.4073
 T	18 w=4.6500	(1)
 Mx 	24.7039
 My 	295.3585
-Set font 	Libertinus Serif;9;400;;normal;;;LTR
+Set font 	Libertinus Serif;9;400;;normal;;;LTR;
 T	18 w=4.1850	(1)
 Mx 	28.8889
 T	15 w=1.9800	(.)
@@ -105,7 +105,7 @@ Mx 	67.3418
 T	39 85 w=7.2090	(Ft)
 Mx 	43.3744
 My 	316.9585
-T	2222 w=3.1590	(◦)
+T	2223 w=3.1590	(◦)
 Mx 	51.7039
 Mx 	4.7520
 Mx 	3.9600
@@ -133,7 +133,7 @@ Mx 	94.3357
 T	39 85 w=7.2090	(Ft)
 Mx 	43.3744
 My 	338.5585
-T	2222 w=3.1590	(◦)
+T	2223 w=3.1590	(◦)
 Mx 	51.7039
 Mx 	4.7520
 Mx 	3.9600

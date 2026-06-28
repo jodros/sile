@@ -1,12 +1,13 @@
 {
   "name": "sile",
-  "version": "0.14.12",
+  "version": "0.15.13",
   "description": "The SILE Typesetter",
   "main": "sile",
   "scripts": {
-    "test": "make test",
-    "release": "standard-version",
-    "prepare": "husky install"
+    "test": "make check",
+    "lint": "make lint",
+    "release": "commit-and-tag-version",
+    "prepare": "husky"
   },
   "repository": {
     "type": "git",
@@ -19,21 +20,22 @@
   },
   "homepage": "https://sile-typesetter.org",
   "devDependencies": {
-    "@commitlint/cli": "^17.6",
-    "@commitlint/config-conventional": "^17.6",
-    "@commitlint/prompt": "^17.6",
+    "@commitlint/cli": "^19.8",
+    "@commitlint/config-conventional": "^19.8",
+    "@commitlint/prompt": "^19.8",
+    "@iarna/toml": "^2.2",
     "commitizen": "^4.3",
-    "conventional-changelog-cli": "^4.0",
-    "husky": "^8.0",
-    "standard-version": "^9.5",
-    "yaml": "^2.3"
+    "conventional-changelog-cli": "^5.0",
+    "husky": "^9.1",
+    "commit-and-tag-version": "^12.5",
+    "yaml": "^2.8"
   },
   "config": {
     "commitizen": {
       "path": "@commitlint/prompt"
     }
   },
-  "standard-version": {
+  "commit-and-tag-version": {
     "bumpFiles": [
       {
         "filename": "action.yml",
@@ -42,8 +44,16 @@
       {
         "filename": "package.json",
         "type": "json"
+      },
+      {
+        "filename": "Cargo.toml",
+        "updater": "build-aux/cargo-updater.js"
       }
     ],
+    "scripts": {
+      "postbump": "taplo format Cargo.toml && cargo generate-lockfile --offline",
+      "postcommit": "git add -u Cargo.lock && git commit --amend --no-edit"
+    },
     "infile": "CHANGELOG.md",
     "types": [
       {
@@ -80,7 +90,6 @@
         "type": "test",
         "hidden": true
       }
-    ],
-    "preset": "conventionalcommits"
+    ]
   }
 }

@@ -1,6 +1,7 @@
 \begin[class=plain]{document}
+\use[module=packages.retrograde,target=v0.14.17]
 
-\script[src=packages/math]
+\use[module=packages.math]
 
 Positive space commands:
 

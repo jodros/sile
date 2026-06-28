@@ -1,7 +1,9 @@
 \begin[papersize=a6]{document}
+\use[module=packages.retrograde,target=v0.14.17]
 \neverindent
 \nofolios
 \use[module=packages.bibtex]
+\set[parameter=bibtex.style, value=chicago]% LEGACY IMPLEMENTATION
 \language[main=en]
 \set[parameter=document.parskip, value=4pt]
 

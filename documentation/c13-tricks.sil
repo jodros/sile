@@ -5,7 +5,7 @@ We’ll conclude our tour of SILE by looking at some tricky situations which req
 
 \section{Parallel text}
 
-The example \url{https://sile-typesetter.org/examples/parallel.sil} contains a rendering of Chapter 1 of Matthew’s Gospel in English and Greek.
+The example \href{https://sile-typesetter.org/examples/parallel.sil} contains a rendering of Chapter 1 of Matthew’s Gospel in English and Greek.
 It uses the \autodoc:class{diglot} class to align the two texts side-by-side.
 The latter provides the \autodoc:command[check=false]{\left} and \autodoc:command[check=false]{\right} commands to start entering text on the left column or the right column respectively, and the \autodoc:command[check=false]{\sync} command to ensure that the two columns are in sync with each other.
 It’s an instructive example of what can be done in a SILE class, so we will take it apart and see how it works.
@@ -39,8 +39,8 @@ Next we create two new typesetters, one for each column, and we tell each one ho
 
 \begin[type=autodoc:codeblock]{raw}
 function diglot:_init (options)
-  self.leftTypesetter = SILE.typesetters.base()
-  self.rightTypesetter = SILE.typesetters.base()
+  self.leftTypesetter = SILE.typesetters.default()
+  self.rightTypesetter = SILE.typesetters.default()
   self.rightTypesetter.other = self.leftTypesetter
   self.leftTypesetter.other = self.rightTypesetter
   return plain._init(self)
@@ -118,7 +118,7 @@ Next we end each paragraph—after adding the glue so that paragraph skips do no
 Now everything is ready apart from the output routine.
 In the output routine we need to ensure, at the start of each document and the start of each page, that each typesetter is linked to the appropriate frame.
 The default \code{newPage} routine will do this for one typesetter every time we open a new page, but it doesn’t know that we have another typesetter object to set up as well.
-So we also need to make sure that, no matter which typesetter causes an new-page event, the other typesetter also gets correctly initialised:
+So we also need to make sure that, no matter which typesetter causes an new-page event, the other typesetter also gets correctly initialized:
 
 \begin[type=autodoc:codeblock]{raw}
 function diglot:newPage (self)
@@ -149,7 +149,7 @@ We add some infinitely tall glue to the other typesetter’s queue to help the p
 
 \begin[type=autodoc:codeblock]{raw}
 function diglot:finish ()
-  table.insert(SILE.typesetter.other.state.outputQueue, SILE.nodefactory.vfillglue())
+  table.insert(SILE.typesetter.other.state.outputQueue, SILE.types.node.vfillglue())
   SILE.typesetter.other:chuck()
   plain.finish(self)
 end
@@ -247,16 +247,15 @@ function discovery:_init ()
   base._init(self)
   local gutter = self:oddPage() and
                  SILE.getFrame("rGutter") or SILE.getFrame("lGutter")
-  self.innerTypesetter = self.typesetters.base(gutter)
+  self.innerTypesetter = self.typesetters.default(gutter)
   ...
-  return self
 end
 
 function discovery:newPage ()
   self.innerTypesetter:leaveHmode(1)
   local gutter = self:oddPage() and
                  SILE.getFrame("rGutter") or SILE.getFrame("lGutter")
-  self.innerTypesetter = SILE.typesetters.base(gutter)
+  self.innerTypesetter = SILE.typesetters.default(gutter)
   ...
   return base.newPage(self);
 end
@@ -313,13 +312,13 @@ Now we can output the cross-reference itself.
 
 \begin[type=autodoc:codeblock]{raw}
   SILE.settings:temporarily(function()
-    SILE.settings:set("document.baselineskip", SILE.nodefactory.vglue("7pt"))
+    SILE.settings:set("document.baselineskip", SILE.types.node.vglue("7pt"))
     SILE.call("font", {size = "6pt", family="Helvetica", weight="800"}, {})
     self.innerTypesetter:typeset(SILE.scratch.chapter..":"..SILE.scratch.verse.." ")
     SILE.call("font", {size = "6pt", family="Helvetica", weight="200"}, {})
     self.innerTypesetter:typeset(xref)
     self.innerTypesetter:leaveHmode()
-    self.innerTypesetter:pushVglue({ height = SILE.length({length = 4})})
+    self.innerTypesetter:pushVglue({ height = SILE.types.length({length = 4})})
   end)
 end
 \end{raw}
@@ -338,7 +337,7 @@ So far we’ve been assuming that you would want to run SILE as a processor for 
 But what if you have a program which produces or manipulates data, and you would like to produce PDFs from within your application?
 In that case, it may be easier and provide more flexibility to use SILE as a library.
 
-At \url{https://sile-typesetter.org/examples/byhand.lua}, you will find an example of a Lua script which produces a PDF from SILE.
+At \href{https://sile-typesetter.org/examples/byhand.lua}, you will find an example of a Lua script which produces a PDF from SILE.
 It’s actually fairly simple to use SILE from within Lua—the difficult part is setting things up.
 Here’s how to do it.
 
@@ -447,10 +446,12 @@ Sometimes it’s useful for you to try out Lua code within the SILE environment;
 If you call SILE with no input file names, it enters the REPL:
 
 \begin{autodoc:codeblock}
-\sileversion
-> \em{l = SILE.length.parse("22mm")}
+​\sileversion
+> \em{l = SILE.types.length("22mm")}
 > \em{l.length}
-62.3622054
+22mm
+> \em{l.absolute()}
+62.3622054pt
 \end{autodoc:codeblock}
 
 At any point during the evaluation of Lua commands, you can call \code{SILE.repl:enter()} to enter the REPL and poke around;
@@ -459,7 +460,7 @@ At any point during the evaluation of Lua commands, you can call \code{SILE.repl
 Two alternative backends are also useful for debugging.
 Both use the same shaping engine as the default \code{libtexpdf} backend, but instead of actually generating a PDF they only output some textual information about what’s going on.
 The \code{debug} backend (activated by calling \code{sile -b debug <input>})
-will generate a log file with a \code{.debug} extension detailing each string and it’s exact output loction.
+will generate a log file with a \code{.debug} extension detailing each string and it’s exact output location.
 A simpler \code{text} backend (\code{sile -b text <input>}) will output a \code{.txt} file with just the text strings with rough approximations of line breaks.
 Either may be sent to STDOUT instead of files using \code{-o /dev/stdout}.
 

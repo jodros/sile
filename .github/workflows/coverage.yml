@@ -20,25 +20,25 @@ jobs:
         with:
           fetch-depth: 0
       - name: Cache test fonts
-        uses: actions/cache@v3
+        uses: actions/cache@v4
         with:
           path: |
             .fonts
             .sources
           key: fonts-${{ hashFiles('Makefile-fonts') }}
       - name: Cache lua_modules
-        uses: actions/cache@v3
+        uses: actions/cache@v4
         with:
           path: |
             lua_modules
-          key: luarocks-luajit-${{ hashFiles('Makefile-luarocks', 'sile.rockspec.in') }}
+          key: luarocks-luajit-${{ hashFiles('Makefile-luarocks', 'sile.rockspec.in', 'Cargo.lock') }}
       - name: Setup ‘lua’
-        uses: leafo/gh-actions-lua@v10
+        uses: hishamhm/gh-actions-lua@master
         with:
           luaVersion: luajit
           luaCompileFlags: XCFLAGS=-fPIC
       - name: Setup ‘luarocks’
-        uses: leafo/gh-actions-luarocks@v4
+        uses: hishamhm/gh-actions-luarocks@master
       - name: Prep system Lua for use
         run: |
           luarocks install busted
@@ -60,10 +60,10 @@ jobs:
         run: |
           ./bootstrap.sh
           ./configure \
-            --enable-developer LUACHECK=false NIX=false \
+            --enable-developer-mode \
+            --without-developer-tools \
+              BUSTED=$(which busted) \
             --disable-font-variations \
-            --without-system-luarocks \
-            --with-luajit \
             --without-manual
       - name: Make
         run: |

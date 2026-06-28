@@ -1,38 +1,37 @@
-std = "max"
+std = "min"
 include_files = {
-  "**/*.lua",
-  "sile.in",
-  "*.rockspec",
-  ".busted",
-  ".luacheckrc"
+   "**/*.lua",
+   "sile.in",
+   "*.rockspec",
+   ".busted",
+   ".luacheckrc",
 }
 exclude_files = {
-  "benchmark-*",
-  "compare-*",
-  "sile-*",
-  "target",
-  "lua_modules",
-  "lua-libraries",
-  ".lua",
-  ".luarocks",
-  ".install"
+   "benchmark-*",
+   "compare-*",
+   "lua-libraries",
+   "lua_modules",
+   "sile-*",
+   "target",
+   "vendor",
+   ".lua",
+   ".luarocks",
+   ".install",
 }
 files["**/*_spec.lua"] = {
-  std = "+busted"
+   std = "+busted",
 }
 globals = {
-  "SILE",
-  "SU",
-  "luautf8",
-  "pl",
-  "fluent",
-  "extendSilePath",
-  "executablePath",
-  "SYSTEM_SILE_PATH",
-  "SHARED_LIB_EXT"
+   package = { fields = { "searchpath" } },
+   "SILE",
+   "SU",
+   "luautf8",
+   "pl",
+   "fluent",
 }
 max_line_length = false
 ignore = {
-  "581" -- operator order warning doesn't account for custom table metamethods
+   "212/self", -- allow unused argument self so abstract functions can look the same as finished ones
+   "581", -- operator order warning doesn't account for custom table metamethods
 }
 -- vim: ft=lua

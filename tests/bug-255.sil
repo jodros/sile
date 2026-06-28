@@ -1,16 +1,17 @@
 \begin[papersize=a6]{document}
+\use[module=packages.retrograde,target=v0.14.17]
 \use[module=packages.frametricks]
-\script{
+\begin{lua}
   SILE.registerCommand("donothing", function (options, content)
     SILE.settings:pushState()
     SILE.settings:temporarily(function ()
-      SILE.settings:set("document.lskip", SILE.nodefactory.glue("0pt"))
+      SILE.settings:set("document.lskip", SILE.types.node.glue("0pt"))
       SILE.process(content)
       SILE.call("par")
     end)
     SILE.settings:popState()
   end)
-}
+\end{lua}
 
 \set[parameter=document.spaceskip,value=2.5pt plus 2.5pt minus 1pt]
 

@@ -1,15 +1,17 @@
-if FONT_DOWNLOAD_TOOLS
-
-.fonts: fonttooling
-	[ -h .fonts ] || mkdir -p $@
+.PHONY: fonttooling
 
 .sources: fonttooling
 	[ -h .sources ] || mkdir -p $@
 
-.PHONY: fonttooling
+.fonts: fonttooling
+	[ -h .fonts ] || mkdir -p $@
+
+if FONT_DOWNLOAD_TOOLS
+
+# Also defined as a dummy on other side of conditional
 fonttooling:
-	$(if $(BSDTAR),,$(error Please set BSDTAR with path or `./configure --enable-developer`))
-	$(if $(CURL),,$(error Please set CURL with path or `./configure --enable-developer`))
+	$(if $(BSDTAR),,$(error Please set BSDTAR with path or `./configure --enable-developer-mode`))
+	$(if $(CURL),,$(error Please set CURL with path or `./configure --enable-developer-mode`))
 
 # Don't let make delete things we had to download
 .PRECIOUS: .fonts/% .sources/%
@@ -33,6 +35,7 @@ TESTFONTFILES  = $(DOCSFONTFILES)
 TESTFONTFILES += Amiri-Regular.ttf
 TESTFONTFILES += AmiriQuran.ttf
 TESTFONTFILES += AwamiNastaliq-Regular.ttf
+TESTFONTFILES += FRBTaiwaneseKana.otf
 TESTFONTFILES += LibertinusSans-Bold.otf
 TESTFONTFILES += NotoNaskhArabic-Regular.ttf
 TESTFONTFILES += NotoSansKannada-Regular.ttf
@@ -72,6 +75,10 @@ notobase = $(shell echo $(notdir $1) | sed -e 's/-.*//')
 .fonts/TwemojiMozilla.ttf: | .fonts
 	$(CURL) -fsSL https://github.com/mozilla/twemoji-colr/releases/download/v0.5.1/$(notdir $@) -o $@
 
+.fonts/FRBTaiwaneseKana.otf: | .fonts
+	: $(CURL) -fsSL https://github.com/ctrlcctrlv/FRBTaiwaneseKana/releases/download/v1.1/$(notdir $@) -o $@
+	$(CURL) -fsSL https://raw.githubusercontent.com/ctrlcctrlv/FRBTaiwaneseKana/5c367e9ee5aefd54b5c9c9e996705f0561fe3d15/$(notdir $@) -o $@
+
 # Tell  make how to download font file bundles (when not downloadable individually)
 
 .sources/AwamiNastaliq-2.200.zip: | .sources
@@ -95,7 +102,7 @@ notobase = $(shell echo $(notdir $1) | sed -e 's/-.*//')
 .sources/LateefGR-1.200.zip: | .sources
 	$(CURL) -fsSL https://software.sil.org/downloads/r/lateef/$(notdir $@) -o $@
 
-.sources/Libertinus-%.tar.xz: | .sources
+.sources/Libertinus-%.tar.zst: | .sources
 	$(CURL) -fsSL https://github.com/alerque/libertinus/releases/download/v$*/$(notdir $@) -o $@
 
 .sources/roboto-unhinted.zip: | .sources
@@ -132,7 +139,7 @@ notobase = $(shell echo $(notdir $1) | sed -e 's/-.*//')
 	$(BSDTAR) -x -f $< -C $(dir $@) $(notdir $@) && \
 	touch $@
 
-.fonts/Libertinus%: .sources/Libertinus-7.020.tar.xz | .fonts
+.fonts/Libertinus%: .sources/Libertinus-7.050.tar.zst | .fonts
 	$(BSDTAR) -x -f $< -C $(dir $@) --strip-components 3 $(basename $(basename $(<F)))/static/OTF/$(notdir $@) && \
 	touch $@
 
@@ -147,5 +154,9 @@ notobase = $(shell echo $(notdir $1) | sed -e 's/-.*//')
 .fonts/Symbola%: .sources/Symbola.zip | .fonts
 	$(BSDTAR) -x -f $< -C $(dir $@) $(notdir $@) && \
 	touch $@
+
+else !FONT_DOWNLOAD_TOOLS
+
+fonttooling: ;
 
 endif
